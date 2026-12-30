@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="Explore the Rohaan Bliss elevation, floor plans, sample 3D model and 360-degree tour.">
+    <title>Rohaan Bliss | Interactive Elevation</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./assets/vendor/pannellum.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three.module.js"
+        }
+      }
+    </script>
+    <script defer src="./assets/vendor/gsap.min.js"></script>
+    <script defer src="./assets/vendor/pannellum.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <main class="hero" id="hero">
+      <div class="hero__environment" id="hero-environment" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <header class="topbar" aria-label="Experience controls">
+        <div class="brand-lockup" aria-hidden="true">
+          <span class="brand-lockup__mark">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <path d="M5 26V13l11-8 11 8v13M10 26V16h12v10M15 16v10M4 26h24" />
+            </svg>
+          </span>
+        </div>
+        <div class="topbar__right">
+          <button class="topbar__action" id="open-plans" type="button" aria-label="Open floor plans">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 12 3l8 2.5v13L12 21l-8-2.5zM4 5.5l8 2.6m0 12.9V8.1m8-2.6-8 2.6" /></svg>
+          </button>
+          <button class="topbar__action" id="open-tour" type="button" aria-label="Open virtual tour">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.8 12h16.4M12 3.5a13.2 13.2 0 0 1 0 17M12 3.5a13.2 13.2 0 0 0 0 17" /></svg>
+          </button>
+          <button class="topbar__action topbar__action--primary" id="open-3d" type="button" aria-label="Open interactive 3D view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.6 8-4.6M12 12v9" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <figure class="elevation-stage" id="elevation-stage" aria-label="Rohaan Bliss project elevation with interactive hotspots">
+        <div class="elevation-artwork" id="elevation-artwork">
+          <img id="bliss-elevation" alt="Rohaan Bliss residential building elevation">
+          <div class="floor-highlight" id="floor-highlight" aria-hidden="true"></div>
+          <div class="hotspot-layer" id="hotspot-layer"></div>
+        </div>
+      </figure>
+
+      <div class="panel-shell" id="panel-shell" hidden>
+        <button class="panel-shell__backdrop" id="close-backdrop" type="button" aria-label="Close open panel"></button>
+
+        <section class="floating-panel floor-panel" id="floor-panel" role="dialog" aria-modal="true" aria-labelledby="floor-panel-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">ROHAAN BLISS / FLOOR PLANS</p>
+              <h2 id="floor-panel-title">First floor</h2>
+            </div>
+            <button class="close-button" data-close-panel type="button" aria-label="Close floor plan panel">×</button>
+          </div>
+          <label class="field-label" for="level-select">Select a floor or plan</label>
+          <select class="level-select" id="level-select"></select>
+          <div class="floor-context">
+            <span class="floor-context__tag" id="floor-plan-tag">PLAN REFERENCE</span>
+            <p id="floor-plan-description"></p>
+          </div>
+          <div class="plan-tools" role="group" aria-label="Floor plan controls">
+            <button class="tool-button" id="plan-zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button class="tool-button" id="plan-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button class="tool-button tool-button--text" id="plan-reset" type="button">Reset</button>
+            <button class="tool-button tool-button--text" id="plan-fullscreen" type="button">Full screen</button>
+          </div>
+          <div class="plan-viewport" id="plan-viewport" aria-label="Floor plan. Drag to pan when zoomed in.">
+            <div class="plan-loader" id="plan-loader">Loading plan...</div>
+            <img id="floor-plan-image" alt="">
+            <span class="plan-zoom-label" id="plan-zoom-label">100%</span>
+          </div>
+          <div class="plan-footer">
+            <button class="text-button" id="floor-previous" type="button"><span aria-hidden="true">←</span> Previous floor</button>
+            <span id="floor-position">FLOOR 1 OF 14</span>
+            <button class="text-button" id="floor-next" type="button">Next floor <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="panel-footnote">Plan preview uses the available Bliss reference image. The elevation behind this panel is a fixed image.</p>
+        </section>
+
+        <section class="floating-panel model-panel" id="model-panel" role="dialog" aria-modal="true" aria-labelledby="model-panel-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">INTERACTIVE VIEW / REPLACEABLE MODEL</p>
+              <h2 id="model-panel-title">Building model</h2>
+            </div>
+            <button class="close-button" data-close-panel type="button" aria-label="Close 3D view">×</button>
+          </div>
+          <div class="model-toolbar">
+            <span class="model-status" id="model-status">Loading 3D model...</span>
+            <div class="model-controls" role="group" aria-label="3D model controls">
+              <button class="tool-button" id="model-zoom-out" type="button" aria-label="Zoom out building">−</button>
+              <button class="tool-button" id="model-zoom-in" type="button" aria-label="Zoom in building">+</button>
+              <button class="tool-button tool-button--text" id="model-isolate" type="button" aria-pressed="false">Isolate floor</button>
+              <button class="tool-button tool-button--text" id="model-reset" type="button">Reset view</button>
+            </div>
+          </div>
+          <div class="model-view">
+            <canvas id="building-canvas" aria-label="Interactive 3D demo building. Drag to rotate and use controls to zoom."></canvas>
+            <div class="model-loading" id="model-loading">Preparing interactive model...</div>
+            <span class="model-disclaimer">Demo geometry only | No Rohaan Bliss GLB model was included in the existing project files</span>
+          </div>
+          <p class="panel-footnote">For GLB floor isolation, name each model group <code>floor-1</code> through <code>floor-14</code>. Set the model path in <code>bliss-assets.js</code>.</p>
+        </section>
+
+        <section class="floating-panel tour-panel" id="tour-panel" role="dialog" aria-modal="true" aria-labelledby="tour-panel-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">SAMPLE ENVIRONMENT / 360-DEGREE TOUR</p>
+              <h2 id="tour-panel-title">Virtual tour</h2>
+            </div>
+            <div class="tour-heading-actions">
+              <button class="tool-button tool-button--text" id="tour-fullscreen" type="button">Full screen</button>
+              <button class="close-button" data-close-panel type="button" aria-label="Close virtual tour">×</button>
+            </div>
+          </div>
+          <div class="tour-content">
+            <div class="tour-viewer-wrap">
+              <div id="tour-viewer" aria-label="Sample 360-degree interior panorama"></div>
+              <div class="tour-loader" id="tour-loader">Loading 360-degree panorama...</div>
+              <span class="tour-disclaimer">REAL SAMPLE PANORAMAS | NOT ROHAAN BLISS INTERIORS</span>
+            </div>
+            <aside class="tour-room-list">
+              <p class="panel-kicker">SAMPLE ROOMS</p>
+              <div id="tour-room-buttons"></div>
+              <p class="tour-help">Drag to look around. Use a hotspot to move between rooms, or choose a room here.</p>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <div class="hero-toast" id="hero-toast" role="status" aria-live="polite"></div>
+      <div class="image-fallback" id="image-fallback" hidden>
+        <strong>Project elevation could not be loaded.</strong>
+        <span>Check the configured image path in js/bliss-assets.js.</span>
+      </div>
+    </main>
+  </body>
+</html>
