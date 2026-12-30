@@ -1,0 +1,33 @@
+ROHAAN BLISS INTERACTIVE HERO DEMO - ASSET AND LIBRARY CREDITS
+
+PROJECT IMAGES
+- The elevation and project hero images in assets/images/ were copied from
+  the existing Rohaan Bliss project page. Confirm the right to reuse them
+  before public or commercial distribution.
+- Floor-plan images in assets/floor-plans/ were provided with the Rohaan
+  Bliss demo request or copied from the existing project page. Confirm
+  project ownership and approval before production use.
+
+SAMPLE PANORAMAS
+- assets/panoramas/kitchen-360.jpg is a resized copy of "360 view of the
+  Sandburg Home Kitchen" by NPS Photo, sourced from Wikimedia Commons:
+  https://commons.wikimedia.org/wiki/File:360_view_of_the_Sandburg_Home_Kitchen_(d0da8053-8da5-4c70-8e49-281c084900ec).jpg
+  Public domain as a work of a U.S. National Park Service employee.
+- assets/panoramas/common-room-360.jpg is a resized and recompressed copy of
+  "Dialynas Hall common room photosphere" by Sdkb:
+  https://commons.wikimedia.org/wiki/File:Dialynas_Hall_common_room_photosphere.jpg
+  Licensed under Creative Commons Attribution-ShareAlike 4.0 International
+  (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+  The source is a student common room at Pomona College; it is not a Bliss
+  interior and does not imply endorsement by the photographer or college.
+
+VENDORED LIBRARIES
+- Three.js 0.188.0 - MIT License
+  https://github.com/mrdoob/three.js/blob/dev/LICENSE
+- GSAP 3.15.1 - GreenSock standard license
+  https://gsap.com/standard-license/
+- Pannellum 2.5.7 - BSD 3-Clause License
+  https://github.com/mpetroff/pannellum/blob/master/LICENSE
+
+All building geometry and tour labels in this demo are placeholders. Replace
+them with approved Rohaan Bliss assets before any public property marketing.
